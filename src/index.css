@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+/* BarangayConnect — green × pink spectrum, soft canvas neutrals */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Fresh greens (primary) */
+  --color-primary-50: #ecfdf6;
+  --color-primary-100: #d0faea;
+  --color-primary-200: #a4f2d4;
+  --color-primary-300: #67e4b5;
+  --color-primary-400: #2ecd8f;
+  --color-primary-500: #14b578;
+  --color-primary-600: #0d9463;
+  --color-primary-700: #0c7653;
+  --color-primary-800: #0e5d43;
+  --color-primary-900: #0c4d38;
+  --color-primary-950: #042b20;
+
+  /* Rose pinks (accent) */
+  --color-accent-50: #fff1f5;
+  --color-accent-100: #ffe4ec;
+  --color-accent-200: #ffcddb;
+  --color-accent-300: #ffa3bc;
+  --color-accent-400: #ff6a95;
+  --color-accent-500: #f43f77;
+  --color-accent-600: #e11d60;
+  --color-accent-700: #be124f;
+  --color-accent-800: #9f1247;
+  --color-accent-900: #881341;
+  --color-accent-950: #4c051f;
+
+  /* Between green & pink: soft mauve / sage for chips & secondary emphasis */
+  --color-blend-50: #f7f3f8;
+  --color-blend-100: #ebe3ef;
+  --color-blend-200: #d9cade;
+  --color-blend-300: #bfa6c2;
+  --color-blend-400: #9e7e9f;
+  --color-blend-500: #856485;
+  --color-blend-600: #6d4f6c;
+  --color-blend-700: #594057;
+  --color-blend-800: #4a3647;
+  --color-blend-900: #3e2f3c;
+  --color-blend-950: #241a22;
+
+  /* Warm neutrals (replacing cold slate for surfaces) */
+  --color-canvas-50: #fafaf8;
+  --color-canvas-100: #f3f2ef;
+  --color-canvas-200: #e5e3dc;
+  --color-canvas-300: #d0ccc0;
+  --color-canvas-400: #b0a99a;
+  --color-canvas-500: #918877;
+  --color-canvas-600: #776d5f;
+  --color-canvas-700: #60584d;
+  --color-canvas-800: #504940;
+  --color-canvas-900: #453e37;
+  --color-canvas-950: #25211e;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-canvas-200/80 bg-white/90 p-5 shadow-sm shadow-canvas-900/[0.035] backdrop-blur-sm dark:border-white/[0.07] dark:bg-canvas-900/45;
+  }
+
+  .surface-muted {
+    @apply rounded-2xl border border-canvas-200/60 bg-canvas-50/80 dark:border-white/[0.06] dark:bg-canvas-900/35;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-primary-600/20 transition hover:bg-primary-500 hover:shadow-primary-500/25 active:scale-[0.98] dark:shadow-primary-900/40;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-canvas-200/90 bg-white/90 px-5 py-3 text-sm font-semibold text-canvas-800 transition hover:border-canvas-300 hover:bg-white dark:border-white/15 dark:bg-white/[0.05] dark:text-canvas-100 dark:hover:bg-white/[0.09];
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-canvas-300/80 bg-white px-3 py-2 text-sm text-canvas-900 placeholder:text-canvas-400 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20 dark:border-white/15 dark:bg-canvas-900/60 dark:text-canvas-100 dark:placeholder:text-canvas-500;
+  }
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
